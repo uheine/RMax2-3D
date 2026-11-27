@@ -1,0 +1,6 @@
+.build/
+build/
+Models/
+*.xcodeproj/
+.swiftpm/
+.claude-flow/
