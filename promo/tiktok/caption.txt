@@ -1,0 +1,2 @@
+Mac-Spiele in 3D auf der Rokid Max 2. Die App nimmt ein Fenster auf, schätzt pro Bild die Tiefe mit Core ML und macht daraus ein Side-by-Side-Bild für die Brille. Kostenlos und Open Source: github.com/uheine/RokidSBS3DViewer (nicht mit Rokid verbunden)
+#macgaming #3d #sbs #rokidmax2 #macos #opensource #argaming

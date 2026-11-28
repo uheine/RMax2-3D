@@ -4,3 +4,6 @@ Models/
 .DS_Store
 xcuserdata/
 *.xcuserstate
+promo/tiktok/out/
+promo/tiktok/.venv/
+__pycache__/
