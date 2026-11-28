@@ -1,8 +1,8 @@
-// Erzeugt die PNGs für config/Assets.xcassets/AppIcon.appiconset.
+// Erzeugt die PNGs für RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset.
 // Aufruf: swift scripts/make_icon.swift
 import AppKit
 
-let out = URL(fileURLWithPath: "config/Assets.xcassets/AppIcon.appiconset")
+let out = URL(fileURLWithPath: "RokidSBS3DViewer/Assets.xcassets/AppIcon.appiconset")
 
 func render(_ px: Int) -> Data {
     let s = CGFloat(px)

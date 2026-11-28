@@ -52,7 +52,7 @@ final class StereoRenderer: NSObject, MTKViewDelegate {
             desc.colorAttachments[0].pixelFormat = view.colorPixelFormat
             pipeline = try device.makeRenderPipelineState(descriptor: desc)
         } catch {
-            NSLog("Rokid3DView: Shader-Fehler: %@", error.localizedDescription)
+            NSLog("RokidSBS3DViewer: Shader-Fehler: %@", error.localizedDescription)
             return nil
         }
 

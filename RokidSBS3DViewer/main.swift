@@ -46,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     private func updateIcon(running: Bool) {
         let name = running ? "cube.transparent.fill" : "cube.transparent"
-        let image = NSImage(systemSymbolName: name, accessibilityDescription: "Rokid 3D View")
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: "Rokid SBS 3D Viewer")
         image?.isTemplate = true
         statusItem?.button?.image = image
     }
@@ -82,7 +82,7 @@ enum GlobalHotKey {
         let id = EventHotKeyID(signature: OSType(0x524B_3344), id: 1)   // "RK3D"
         let status = RegisterEventHotKey(UInt32(kVK_ANSI_3), UInt32(controlKey | optionKey), id,
                                          GetApplicationEventTarget(), 0, &ref)
-        if status != noErr { NSLog("Rokid3DView: Hotkey ⌃⌥3 nicht registriert (%d)", status) }
+        if status != noErr { NSLog("RokidSBS3DViewer: Hotkey ⌃⌥3 nicht registriert (%d)", status) }
     }
 }
 

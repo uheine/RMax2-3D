@@ -46,7 +46,7 @@ final class DepthEstimator: @unchecked Sendable {
                 modelName = url.lastPathComponent
                 return "Modell geladen: \(url.lastPathComponent)"
             } catch {
-                NSLog("Rokid3DView: Modell %@ nicht ladbar: %@", url.path, error.localizedDescription)
+                NSLog("RokidSBS3DViewer: Modell %@ nicht ladbar: %@", url.path, error.localizedDescription)
             }
         }
         return "Kein Tiefenmodell gefunden – Ersatz-Tiefe (unten = nah) aktiv"
@@ -54,7 +54,7 @@ final class DepthEstimator: @unchecked Sendable {
 
     static func appSupportDir() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("Rokid3DView", isDirectory: true)
+        return base.appendingPathComponent("RokidSBS3DViewer", isDirectory: true)
     }
 
     private static func candidateURLs() -> [URL] {
@@ -107,7 +107,7 @@ final class DepthEstimator: @unchecked Sendable {
             do {
                 try handler.perform([request])
             } catch {
-                NSLog("Rokid3DView: Tiefenschätzung fehlgeschlagen: %@", error.localizedDescription)
+                NSLog("RokidSBS3DViewer: Tiefenschätzung fehlgeschlagen: %@", error.localizedDescription)
                 return
             }
             guard let raw = Self.extract(request.results) else { return }
@@ -181,7 +181,7 @@ final class DepthEstimator: @unchecked Sendable {
                 for x in 0..<w { out[y * w + x] = Float(row[x]) / 255 }
             }
         default:
-            NSLog("Rokid3DView: unbekanntes Tiefenformat %u", CVPixelBufferGetPixelFormatType(pb))
+            NSLog("RokidSBS3DViewer: unbekanntes Tiefenformat %u", CVPixelBufferGetPixelFormatType(pb))
             return nil
         }
         return (out, w, h)

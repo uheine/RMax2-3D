@@ -93,7 +93,7 @@ final class AppModel: ObservableObject {
     func requestPermission() {
         hasCapturePermission = CGPreflightScreenCaptureAccess() || CGRequestScreenCaptureAccess()
         if !hasCapturePermission {
-            status = "Berechtigung fehlt: Systemeinstellungen → Bildschirmaufnahme → Rokid 3D View einschalten, dann App neu starten"
+            status = "Berechtigung fehlt: Systemeinstellungen → Bildschirmaufnahme → Rokid SBS 3D Viewer einschalten, dann App neu starten"
         }
     }
 
@@ -195,7 +195,7 @@ final class AppModel: ObservableObject {
             window = NSWindow(contentRect: NSRect(x: 100, y: 100, width: 1280, height: 360),
                               styleMask: [.titled, .resizable, .closable, .miniaturizable],
                               backing: .buffered, defer: false)
-            window.title = "Rokid 3D – Vorschau (SBS)"
+            window.title = "Rokid SBS 3D Viewer – Vorschau"
             window.isReleasedWhenClosed = false
         }
         window.sharingType = .none           // nie selbst mit aufnehmen
