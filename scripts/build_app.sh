@@ -13,6 +13,13 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Rokid3DView"
 cp config/Info.plist "$APP/Contents/Info.plist"
 
+# AppIcon aus dem Asset-Katalog kompilieren (Assets.car + AppIcon.icns).
+xcrun actool config/Assets.xcassets \
+    --compile "$APP/Contents/Resources" \
+    --platform macosx --minimum-deployment-target 14.0 \
+    --app-icon AppIcon --output-partial-info-plist build/actool-info.plist \
+    --output-format human-readable-text --notices --warnings
+
 # Modell mitliefern, falls vorhanden.
 if ls Models/*.mlpackage >/dev/null 2>&1; then
     cp -R Models/*.mlpackage "$APP/Contents/Resources/"

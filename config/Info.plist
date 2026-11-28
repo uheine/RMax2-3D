@@ -6,6 +6,10 @@
 	<string>Rokid 3D View</string>
 	<key>CFBundleExecutable</key>
 	<string>Rokid3DView</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.rokid3dview</string>
 	<key>CFBundleName</key>
