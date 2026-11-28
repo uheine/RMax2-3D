@@ -25,7 +25,16 @@ if ls Models/*.mlpackage >/dev/null 2>&1; then
     cp -R Models/*.mlpackage "$APP/Contents/Resources/"
 fi
 
-if [ "${SIGN_IDENTITY:--}" = "-" ]; then
+# Ohne SIGN_IDENTITY ein vorhandenes Apple-Development-Zertifikat nehmen. Ad-hoc-Signaturen
+# ändern sich mit jedem Build, und macOS verwirft dann die Bildschirmaufnahme-Freigabe.
+if [ -z "${SIGN_IDENTITY:-}" ]; then
+    SIGN_IDENTITY="$(security find-identity -v -p codesigning \
+        | awk '/Apple Development/ {print $2; exit}')"   # SHA-1, da Namen doppelt sein können
+    SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+fi
+
+if [ "$SIGN_IDENTITY" = "-" ]; then
+    echo "Warnung: ad-hoc signiert – Bildschirmaufnahme-Freigabe geht nach jedem Build verloren." >&2
     codesign --force --sign - "$APP"
 else
     # Hardened Runtime + Zeitstempel: Voraussetzung für spätere Notarisierung.
