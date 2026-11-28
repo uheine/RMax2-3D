@@ -1,0 +1,31 @@
+# XcodeGen-Projekt für den App-Store-Build (scripts/build_appstore.sh).
+# Für die Entwicklung reicht weiter scripts/build_app.sh.
+name: Rokid3DView
+options:
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    PRODUCT_BUNDLE_IDENTIFIER: com.uheine.rokid3dview
+    SWIFT_VERSION: "5.0"
+targets:
+  Rokid3DView:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/Rokid3DView
+      - config/Assets.xcassets
+      - config/PrivacyInfo.xcprivacy
+      - path: Models
+        optional: true
+    settings:
+      base:
+        INFOPLIST_FILE: config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: config/Rokid3DView.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COREML_CODEGEN_LANGUAGE: None

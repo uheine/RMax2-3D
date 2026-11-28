@@ -4,3 +4,4 @@ Models/
 *.xcodeproj/
 .swiftpm/
 .claude-flow/
+.DS_Store
