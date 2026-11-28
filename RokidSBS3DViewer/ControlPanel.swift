@@ -3,6 +3,8 @@ import SwiftUI
 
 struct ControlPanel: View {
     @ObservedObject var model: AppModel
+    /// true: so hoch wie der Inhalt (zum Messen). false: füllt die vorgegebene Höhe und scrollt.
+    var fitted = false
 
     var body: some View {
         Form {
@@ -82,9 +84,11 @@ struct ControlPanel: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 460)
-        .fixedSize(horizontal: false, vertical: true)
+        .frame(width: ControlPanel.width)
+        .fixedSize(horizontal: false, vertical: fitted)
     }
+
+    static let width: CGFloat = 460
 
     private func slider(_ label: String, value: Binding<Double>, range: ClosedRange<Double>, format: String,
                         factor: Double = 1) -> some View {

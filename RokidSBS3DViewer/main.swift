@@ -16,7 +16,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.model = model
 
             popover.behavior = .transient
-            popover.contentViewController = NSHostingController(rootView: ControlPanel(model: model))
+            let host = NSHostingController(rootView: ControlPanel(model: model))
+            host.sizingOptions = []          // Größe setzt showPopover passend zum Bildschirm
+            popover.contentViewController = host
 
             let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
             item.button?.target = self
@@ -51,6 +53,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem?.button?.image = image
     }
 
+    /// Inhaltshöhe, höchstens so viel, wie unter der Menüleiste Platz ist; der Rest scrollt.
+    @MainActor
+    private func panelSize(for button: NSStatusBarButton) -> NSSize {
+        guard let model else { return NSSize(width: ControlPanel.width, height: 400) }
+        let ideal = NSHostingView(rootView: ControlPanel(model: model, fitted: true)).fittingSize.height
+        let screen = button.window?.screen ?? NSScreen.main
+        let available = (screen?.visibleFrame.height ?? 800) - 40
+        return NSSize(width: ControlPanel.width, height: min(ideal, available))
+    }
+
     @objc private func togglePopover(_ sender: Any?) {
         MainActor.assumeIsolated {
             if popover.isShown { popover.performClose(sender) } else { showPopover() }
@@ -62,6 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem?.button else { return }
         Task { await model?.refreshWindows() }
         model?.refreshScreens()
+        popover.contentSize = panelSize(for: button)
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         NSApp.activate(ignoringOtherApps: true)
     }
