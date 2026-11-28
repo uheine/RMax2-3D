@@ -9,6 +9,9 @@ struct StereoSettings {
     var swapEyes = false
     var showDepth = false
     var stretchedEyes = true         // Brille streckt jede Hälfte auf volle Breite
+    var zoom: Float = 1              // Bildgröße relativ zur Augenhälfte
+    var offsetX: Float = 0           // Verschiebung nach rechts (Anteil der Augenbreite)
+    var offsetY: Float = 0           // Verschiebung nach oben (Anteil der Augenhöhe)
 }
 
 /// Thread-sicherer Behälter für einen Wert.

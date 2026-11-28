@@ -43,6 +43,13 @@ struct ControlPanel: View {
                     .help("An: Seitenverhältnis für die Brille. Aus: unverzerrte Vorschau auf normalem Monitor.")
             }
 
+            Section("Bild") {
+                slider("Größe", value: $model.zoom, range: 0.3...1.5, format: "%.0f%%", factor: 100)
+                slider("Horizontal", value: $model.offsetX, range: -0.5...0.5, format: "%+.2f")
+                slider("Vertikal", value: $model.offsetY, range: -0.5...0.5, format: "%+.2f")
+                Button("Zurücksetzen") { model.resetLayout() }
+            }
+
             Section {
                 HStack {
                     if model.running {
@@ -61,6 +68,7 @@ struct ControlPanel: View {
                     .keyboardShortcut("q", modifiers: [.command])
                 }
                 Text(model.status).font(.callout)
+                Text("Bedienfeld ein/aus: ⌃⌥3").font(.caption).foregroundStyle(.secondary)
                 if !model.hasCapturePermission {
                     HStack {
                         Button("Einstellungen öffnen") { model.openPrivacySettings() }
@@ -78,11 +86,12 @@ struct ControlPanel: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func slider(_ label: String, value: Binding<Double>, range: ClosedRange<Double>, format: String) -> some View {
+    private func slider(_ label: String, value: Binding<Double>, range: ClosedRange<Double>, format: String,
+                        factor: Double = 1) -> some View {
         HStack {
             Text(label).frame(width: 90, alignment: .leading)
             Slider(value: value, in: range)
-            Text(String(format: format, value.wrappedValue))
+            Text(String(format: format, value.wrappedValue * factor))
                 .font(.caption.monospacedDigit())
                 .frame(width: 44, alignment: .trailing)
         }

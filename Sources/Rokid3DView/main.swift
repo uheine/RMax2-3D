@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import Combine
 import SwiftUI
 
@@ -22,6 +23,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.button?.action = #selector(togglePopover(_:))
             statusItem = item
             updateIcon(running: false)
+            GlobalHotKey.register { [weak self] in
+                MainActor.assumeIsolated { self?.togglePopover(nil) }
+            }
 
             // Symbol zeigt an, ob die 3D-Ausgabe läuft.
             runningObserver = model.$running
@@ -60,6 +64,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model?.refreshScreens()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         NSApp.activate(ignoringOtherApps: true)
+    }
+}
+
+/// Systemweiter Tastaturkurzbefehl ⌃⌥3 (Carbon, braucht keine Bedienungshilfen-Berechtigung).
+enum GlobalHotKey {
+    nonisolated(unsafe) private static var action: (() -> Void)?
+    nonisolated(unsafe) private static var ref: EventHotKeyRef?
+
+    static func register(_ handler: @escaping () -> Void) {
+        action = handler
+        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
+            DispatchQueue.main.async { GlobalHotKey.action?() }
+            return noErr
+        }, 1, &spec, nil, nil)
+        let id = EventHotKeyID(signature: OSType(0x524B_3344), id: 1)   // "RK3D"
+        let status = RegisterEventHotKey(UInt32(kVK_ANSI_3), UInt32(controlKey | optionKey), id,
+                                         GetApplicationEventTarget(), 0, &ref)
+        if status != noErr { NSLog("Rokid3DView: Hotkey ⌃⌥3 nicht registriert (%d)", status) }
     }
 }
 

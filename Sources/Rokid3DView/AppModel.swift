@@ -32,6 +32,15 @@ final class AppModel: ObservableObject {
     @Published var swapEyes = false { didSet { push() } }
     @Published var showDepth = false { didSet { push() } }
     @Published var stretchedEyes = true { didSet { push() } }
+    @Published var zoom: Double = UserDefaults.standard.object(forKey: "zoom") as? Double ?? 1 { didSet { push() } }
+    @Published var offsetX: Double = UserDefaults.standard.double(forKey: "offsetX") { didSet { push() } }
+    @Published var offsetY: Double = UserDefaults.standard.double(forKey: "offsetY") { didSet { push() } }
+
+    func resetLayout() {
+        zoom = 1
+        offsetX = 0
+        offsetY = 0
+    }
 
     // Pipeline
     let settings = Locked(StereoSettings())
@@ -47,6 +56,7 @@ final class AppModel: ObservableObject {
 
     init() {
         refreshScreens()
+        push()
         // Rokid-Brille meist als zweiter Bildschirm: diesen vorwählen.
         if NSScreen.screens.count > 1 { selectedOutput = 1 }
         modelStatus = depth.loadModel()
@@ -59,8 +69,13 @@ final class AppModel: ObservableObject {
     private func push() {
         let s = StereoSettings(
             strength: Float(strength), convergence: Float(convergence), smoothing: Float(smoothing),
-            swapEyes: swapEyes, showDepth: showDepth, stretchedEyes: stretchedEyes)
+            swapEyes: swapEyes, showDepth: showDepth, stretchedEyes: stretchedEyes,
+            zoom: Float(zoom), offsetX: Float(offsetX), offsetY: Float(offsetY))
         settings.set(s)
+        let d = UserDefaults.standard
+        d.set(zoom, forKey: "zoom")
+        d.set(offsetX, forKey: "offsetX")
+        d.set(offsetY, forKey: "offsetY")
     }
 
     func refreshScreens() {
