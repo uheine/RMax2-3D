@@ -26,7 +26,7 @@
 		2B2078A16214EC9D34B42F91 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		46524392F1349F4005021E55 /* SharedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedState.swift; sourceTree = "<group>"; };
 		5E22111AC7CB11517345DFA5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		7231818BDB570CBC14457533 /* Rokid SBS 3D Viewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Rokid SBS 3D Viewer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7231818BDB570CBC14457533 /* RMax2 3D.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "RMax2 3D.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		78A0DB5C16A9AFC427884154 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
 		98B513D88F48F6D3B99573F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC215262CC197339B77A8D54 /* DepthAnythingV2SmallF16.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = DepthAnythingV2SmallF16.mlpackage; sourceTree = "<group>"; };
@@ -74,7 +74,7 @@
 		BDC49584C662087D047DADAA /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7231818BDB570CBC14457533 /* Rokid SBS 3D Viewer.app */,
+				7231818BDB570CBC14457533 /* RMax2 3D.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -97,7 +97,7 @@
 			packageProductDependencies = (
 			);
 			productName = RokidSBS3DViewer;
-			productReference = 7231818BDB570CBC14457533 /* Rokid SBS 3D Viewer.app */;
+			productReference = 7231818BDB570CBC14457533 /* RMax2 3D.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -247,7 +247,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
 				PRODUCT_MODULE_NAME = RokidSBS3DViewer;
-				PRODUCT_NAME = "Rokid SBS 3D Viewer";
+				PRODUCT_NAME = "RMax2 3D";
 				SDKROOT = macosx;
 				DEAD_CODE_STRIPPING = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -272,7 +272,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.rokid3dview;
 				PRODUCT_MODULE_NAME = RokidSBS3DViewer;
-				PRODUCT_NAME = "Rokid SBS 3D Viewer";
+				PRODUCT_NAME = "RMax2 3D";
 				SDKROOT = macosx;
 				DEAD_CODE_STRIPPING = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;

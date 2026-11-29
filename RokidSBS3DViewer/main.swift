@@ -48,7 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     private func updateIcon(running: Bool) {
         let name = running ? "cube.transparent.fill" : "cube.transparent"
-        let image = NSImage(systemSymbolName: name, accessibilityDescription: "Rokid SBS 3D Viewer")
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: "RMax2 3D")
         image?.isTemplate = true
         statusItem?.button?.image = image
     }

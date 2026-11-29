@@ -1,7 +1,7 @@
 #!/bin/bash
 # Archiviert das Xcode-Projekt und exportiert es.
-#   scripts/export.sh appstore   → build/appstore/Rokid SBS 3D Viewer.pkg (für Transporter)
-#   scripts/export.sh dmg        → build/RokidSBS3DViewer-<Version>.dmg (Developer ID, für GitHub)
+#   scripts/export.sh appstore   → build/appstore/RMax2 3D.pkg (für Transporter)
+#   scripts/export.sh dmg        → build/RMax2-3D-<Version>.dmg (Developer ID, für GitHub)
 # Optional: BUILD_NUMBER (Standard: Zeitstempel), NOTARY_PROFILE (nur dmg: notarisiert die DMG).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -40,19 +40,19 @@ xcodebuild -exportArchive -quiet -archivePath "$ARCHIVE" -exportPath "$OUT" \
     -exportOptionsPlist "$OUT/ExportOptions.plist" -allowProvisioningUpdates
 
 if [ "$MODE" = appstore ]; then
-    echo "Fertig: $(pwd)/$OUT/Rokid SBS 3D Viewer.pkg (Build $BUILD_NUMBER)"
+    echo "Fertig: $(pwd)/$OUT/RMax2 3D.pkg (Build $BUILD_NUMBER)"
     exit 0
 fi
 
-APP="$OUT/Rokid SBS 3D Viewer.app"
+APP="$OUT/RMax2 3D.app"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")"
-DMG="build/RokidSBS3DViewer-$VERSION.dmg"
+DMG="build/RMax2-3D-$VERSION.dmg"
 STAGE="$OUT/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 rm -f "$DMG"
-hdiutil create -quiet -volname "Rokid SBS 3D Viewer" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+hdiutil create -quiet -volname "RMax2 3D" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
 ID="$(security find-identity -v -p codesigning | awk '/Developer ID Application/ {print $2; exit}')"
 codesign --force --timestamp --sign "$ID" "$DMG"
 if [ -n "${NOTARY_PROFILE:-}" ]; then
