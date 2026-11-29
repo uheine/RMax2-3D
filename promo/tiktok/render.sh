@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rendert promo/tiktok/out/rokid-sbs-3d-viewer-tiktok.mp4 reproduzierbar neu.
+# Rendert promo/tiktok/out/rmax2-3d-tiktok.mp4 reproduzierbar neu.
 # Voraussetzungen: python3.13 (oder neuer mit NumPy-Wheels) und ffmpeg mit libx264.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -17,6 +17,6 @@ mkdir -p out
   -i out/music.wav \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -movflags +faststart \
   -c:a aac -b:a 160k -shortest \
-  out/rokid-sbs-3d-viewer-tiktok.mp4
+  out/rmax2-3d-tiktok.mp4
 .venv/bin/python render.py --frame 1.2 --png out/vorschau.png
-echo "Fertig: out/rokid-sbs-3d-viewer-tiktok.mp4"
+echo "Fertig: out/rmax2-3d-tiktok.mp4"

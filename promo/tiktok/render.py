@@ -1,4 +1,4 @@
-"""Rendert das TikTok-Promo für Rokid SBS 3D Viewer als Rohframes nach stdout.
+"""Rendert das TikTok-Promo für RMax2 3D als Rohframes nach stdout.
 
 Aufruf: python render.py [--frame SEK --png DATEI] | ffmpeg ...
 Alle Bilder werden hier per Code gezeichnet, es gibt keine externen Medien.
@@ -308,7 +308,7 @@ class Video:
         # Szene 6: Call to Action
         a6 = window(t, 21.5, DURATION + 1, 0.4)
         if a6 > 0:
-            y = text_block(d, "Rokid SBS 3D Viewer", 250, 78, a6, weight="Heavy")
+            y = text_block(d, "RMax2 3D", 250, 78, a6, weight="Heavy")
             y = text_block(d, "Kostenlos auf GitHub", y + 40, 62, a6, color=CYAN)
             fm = font(52, "Bold", MONO)
             repo = "uheine/RokidSBS3DViewer"
