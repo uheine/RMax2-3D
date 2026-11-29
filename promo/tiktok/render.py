@@ -311,7 +311,7 @@ class Video:
             y = text_block(d, "RMax2 3D", 250, 78, a6, weight="Heavy")
             y = text_block(d, "Kostenlos auf GitHub", y + 40, 62, a6, color=CYAN)
             fm = font(52, "Bold", MONO)
-            repo = "uheine/RokidSBS3DViewer"
+            repo = "uheine/RMax2-3D"
             w = fm.getlength(repo)
             py = y + 40
             d.rounded_rectangle([CX - w / 2 - 34, py, CX + w / 2 + 34, py + 110], 55,
