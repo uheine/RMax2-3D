@@ -1,4 +1,4 @@
-"""Gemeinsames Intro für die drei Promovideos (RMax2Hub, Rokid MuMoViewer, RMax2 3D).
+"""Gemeinsames Intro für die drei Promovideos (RMax2Hub, Rokid MuMoViewer, RMax2SBS3DViewer).
 
 Vier Zeilen erscheinen nacheinander, ältere werden dunkler. Zum Schluss stehen
 die drei Apps nebeneinander, die App des jeweiligen Videos ist hervorgehoben.
@@ -36,7 +36,7 @@ APPS_AT = 6.9
 APPS = [
     ("hub", "RMax2Hub", "iPhone", (90, 230, 255)),
     ("mumo", "MuMoViewer", "Mac", (94, 234, 196)),
-    ("3d", "RMax2 3D", "Mac", (255, 90, 170)),
+    ("3d", "RMax2SBS3DViewer", "Mac", (255, 90, 170)),
 ]
 
 _fc = {}
@@ -138,8 +138,12 @@ def app_chips(d, t, app):
         d.rounded_rectangle([x, yy, x + cw, yy + ch], 28, fill=fill,
                             outline=col + (int(255 * a),), width=4)
         tc = INK if me else WHITE
-        fn, fd = font(40, "Bold"), font(32, "Medium")
-        d.text((x + cw / 2 - fn.getlength(name) / 2, yy + 32), name, font=fn, fill=tc + (int(255 * a),))
+        size = 40
+        while size > 24 and font(size, "Bold").getlength(name) > cw - 28:
+            size -= 1
+        fn, fd = font(size, "Bold"), font(32, "Medium")
+        d.text((x + cw / 2 - fn.getlength(name) / 2, yy + 32 + (40 - size) * 0.6), name, font=fn,
+               fill=tc + (int(255 * a),))
         d.text((x + cw / 2 - fd.getlength(dev) / 2, yy + 88), dev, font=fd,
                fill=(INK if me else GRAY) + (int(255 * a),))
 

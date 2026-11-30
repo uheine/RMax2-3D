@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A0365527B6C81DBDE8653CB8"
-               BuildableName = "RMax2 3D.app"
+               BuildableName = "RMax2SBS3DViewer.app"
                BlueprintName = "RokidSBS3DViewer"
                ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
             </BuildableReference>
@@ -31,7 +31,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0365527B6C81DBDE8653CB8"
-            BuildableName = "RMax2 3D.app"
+            BuildableName = "RMax2SBS3DViewer.app"
             BlueprintName = "RokidSBS3DViewer"
             ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
          </BuildableReference>
@@ -54,7 +54,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0365527B6C81DBDE8653CB8"
-            BuildableName = "RMax2 3D.app"
+            BuildableName = "RMax2SBS3DViewer.app"
             BlueprintName = "RokidSBS3DViewer"
             ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
          </BuildableReference>
@@ -71,7 +71,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0365527B6C81DBDE8653CB8"
-            BuildableName = "RMax2 3D.app"
+            BuildableName = "RMax2SBS3DViewer.app"
             BlueprintName = "RokidSBS3DViewer"
             ReferencedContainer = "container:RokidSBS3DViewer.xcodeproj">
          </BuildableReference>

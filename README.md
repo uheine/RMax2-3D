@@ -1,4 +1,4 @@
-# RMax2 3D
+# RMax2SBS3DViewer
 
 Mac-App, die Spiele und andere Fenster in 3D auf eine XR-Brille wie die Rokid Max 2 bringt. Die App nimmt ein Fenster auf, schätzt für jedes Bild die Tiefe mit Core ML und rechnet daraus ein Side-by-Side-Bild (SBS). Stellt man die Brille auf 3D, sieht man das Spiel räumlich, auch wenn es selbst gar kein 3D kann.
 
@@ -33,4 +33,4 @@ Die Tiefenschätzung läuft komplett auf dem Mac. Die App schickt keine Bilder i
 
 MIT, siehe [LICENSE](LICENSE). Für das Tiefenmodell gilt die Lizenz, die Apple auf der Hugging-Face-Seite des Modells angibt.
 
-Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2 3D ist keine offizielle App von Rokid.
+Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2SBS3DViewer ist keine offizielle App von Rokid.
