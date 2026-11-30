@@ -14,6 +14,12 @@ Im Bedienfeld lassen sich die Augen tauschen, die Tiefenkarte zur Kontrolle einb
 
 macOS 14 oder neuer und eine Brille, die SBS-3D anzeigen kann. Beim ersten Start fragt macOS nach der Erlaubnis zur Bildschirmaufnahme. Ohne sie bekommt die App kein Bild.
 
+## Beta testen
+
+Die aktuelle Beta gibt es über TestFlight: https://testflight.apple.com/join/MjykrdfM
+
+Dafür braucht man die TestFlight-App auf dem Mac.
+
 ## Selbst bauen
 
 Das Tiefenmodell liegt nicht im Repository. Es ist Apples Core-ML-Fassung von Depth Anything V2 Small (etwa 50 MB) und wird von Hugging Face geladen:
